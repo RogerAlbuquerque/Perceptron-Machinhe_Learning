@@ -11,23 +11,30 @@ fn main() {
     perceptron.weights = vec![0.5, 0.8];
     perceptron.bias = -0.3;
 
-    // #3 Test
+    // #4 Test - prediction calc
     for sample in &dataset.samples {
-    let z = perceptron.compute(&sample.inputs);
+        let z = perceptron.compute(&sample.inputs);
+        let prediction = perceptron.predict(&sample.inputs);
 
-    println!(
-        "Entradas: {:?} -> z = {}",
-        sample.inputs,
-        z
-    );
-}
-    // #2 Test
+        println!(
+            "Entradas: {:?} | z = {:.2} | Previsto = {} | Esperado = {}",
+            sample.inputs, z, prediction, sample.expected
+        );
+    }
+
+    // #3 Test - Z Calc
+    // for sample in &dataset.samples {
+    //     let z = perceptron.compute(&sample.inputs);
+
+    //     println!("Entradas: {:?} -> z = {}", sample.inputs, z);
+    // }
+    // #2 Test - Perceptron use with static weights and bias
     // println!("Quantidade de exemplo:{}", dataset.samples.len());
     // println!("Número de entradas: {}", input_size);
     // println!("Pesos: {:?}", perceptron.weights);
     // println!("Bias: {}", perceptron.bias);
 
-    // 1# Test
+    // 1# Test - dataset samples test if it's ok
     // for sample in &dataset.samples{
     //     println!("entradas: {:?} -> Esperado: {}",
     //         sample.inputs,

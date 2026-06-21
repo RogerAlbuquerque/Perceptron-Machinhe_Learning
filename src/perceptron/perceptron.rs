@@ -14,7 +14,7 @@ impl Perceptron {
     pub fn compute(&self, inputs: &Vec<f64>) -> f64 {
         let mut z = 0.0;
 
-        // z += (self.weights[0] * inputs[0]) + (self.weights[0] * inputs[0]) + bias; 
+        // z += (self.weights[0] * inputs[0]) + (self.weights[0] * inputs[0]) + bias;
         for i in 0..self.weights.len() {
             z += self.weights[i] * inputs[i];
         }
@@ -22,5 +22,15 @@ impl Perceptron {
         z += self.bias;
 
         z
+    }
+
+    pub fn predict(&self, inputs: &Vec<f64>) -> f64 {
+        let z = self.compute(inputs);
+
+        if z > 0.0 { 
+            1.0 
+        } else { 
+            0.0 
+        }
     }
 }
