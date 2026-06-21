@@ -6,8 +6,21 @@ pub struct Perceptron {
 impl Perceptron {
     pub fn new(input_size: usize) -> Self {
         Self {
-            weights: vec![0.0; 2],
+            weights: vec![0.0; input_size],
             bias: 0.0,
         }
+    }
+
+    pub fn compute(&self, inputs: &Vec<f64>) -> f64 {
+        let mut z = 0.0;
+
+        // z += (self.weights[0] * inputs[0]) + (self.weights[0] * inputs[0]) + bias; 
+        for i in 0..self.weights.len() {
+            z += self.weights[i] * inputs[i];
+        }
+
+        z += self.bias;
+
+        z
     }
 }
