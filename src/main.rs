@@ -31,6 +31,8 @@ fn main() {
     println!("Depois do treinamento");
     println!("Pesos: {:?}", perceptron.weights);
     println!("Bias: {}", perceptron.bias);
+
+    
     // let dataset = Dataset::and();
     // let input_size = dataset.samples[0].inputs.len();
 
