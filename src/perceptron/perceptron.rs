@@ -27,10 +27,17 @@ impl Perceptron {
     pub fn predict(&self, inputs: &Vec<f64>) -> f64 {
         let z = self.compute(inputs);
 
-        if z > 0.0 { 
-            1.0 
-        } else { 
-            0.0 
+        if z > 0.0 { 1.0 } else { 0.0 }
+    }
+
+    pub fn calculate_error(&self, expected: f64, predicted: f64) -> f64 {
+        expected - predicted
+    }
+
+    pub fn update_weights(&mut self, inputs: &Vec<f64>, error: f64, learning_rate: f64) {
+        for i in 0..self.weights.len() {
+            self.weights[i] += learning_rate * error * inputs[i];
         }
+        self.bias += learning_rate * error;
     }
 }

@@ -1,26 +1,53 @@
+#![allow(warnings)]
 mod dataset;
 mod perceptron;
 use dataset::Dataset;
+use dataset::sample::Sample;
 use perceptron::Perceptron;
 
+
 fn main() {
-    let dataset = Dataset::and();
-    let input_size = dataset.samples[0].inputs.len();
+    let sample = Sample::new(vec![1.0, 0.0], 0.0);
 
     let mut perceptron = Perceptron::new(2);
-    perceptron.weights = vec![0.5, 0.8];
-    perceptron.bias = -0.3;
+
+    perceptron.weights = vec![0.2, 0.4];
+    perceptron.bias = 0.1;
+
+    let prediction = perceptron.predict(&sample.inputs);
+
+    let error = perceptron.calculate_error(sample.expected, prediction);
+
+    println!("Antes do treinamento");
+    println!("Pesos: {:?}", perceptron.weights);
+    println!("Bias: {}", perceptron.bias);
+    println!("Previsão: {}", prediction);
+    println!("Erro: {}", error);
+
+    perceptron.update_weights(&sample.inputs, error, 0.1);
+
+    println!();
+
+    println!("Depois do treinamento");
+    println!("Pesos: {:?}", perceptron.weights);
+    println!("Bias: {}", perceptron.bias);
+    // let dataset = Dataset::and();
+    // let input_size = dataset.samples[0].inputs.len();
+
+    // let mut perceptron = Perceptron::new(2);
+    // perceptron.weights = vec![0.2, 0.4];
+    // perceptron.bias = 0.1;
 
     // #4 Test - prediction calc
-    for sample in &dataset.samples {
-        let z = perceptron.compute(&sample.inputs);
-        let prediction = perceptron.predict(&sample.inputs);
+    // for sample in &dataset.samples {
+    //     let z = perceptron.compute(&sample.inputs);
+    //     let prediction = perceptron.predict(&sample.inputs);
 
-        println!(
-            "Entradas: {:?} | z = {:.2} | Previsto = {} | Esperado = {}",
-            sample.inputs, z, prediction, sample.expected
-        );
-    }
+    //     println!(
+    //         "Entradas: {:?} | z = {:.2} | Previsto = {} | Esperado = {}",
+    //         sample.inputs, z, prediction, sample.expected
+    //     );
+    // }
 
     // #3 Test - Z Calc
     // for sample in &dataset.samples {
