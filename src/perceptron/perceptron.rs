@@ -1,5 +1,5 @@
+use super::debug::Debug;
 use crate::dataset::Dataset;
-use super::debug;
 pub struct Perceptron {
     pub weights: Vec<f64>,
     pub bias: f64,
@@ -43,13 +43,45 @@ impl Perceptron {
         self.bias += learning_rate * error;
     }
 
+    // pub fn train(&mut self, dataset: &Dataset, learning_rate: f64, epochs: usize) {
+    //     for _ in 0..epochs {
+    //         for sample in &dataset.samples {
+    //             let prediction = self.predict(&sample.inputs);
+    //             let error = self.calculate_error(sample.expected, prediction);
+    //             self.update_weights(&sample.inputs, error, learning_rate);
+    //         }
+    //     }
+    // }
+
     pub fn train(&mut self, dataset: &Dataset, learning_rate: f64, epochs: usize) {
-        for _ in 0..epochs {
+        for epoch in 0..epochs {
+            Debug::print_epoch_header(epoch);
+
+            let mut errors = 0;
+
             for sample in &dataset.samples {
+                Debug::print_sample_header(&sample.inputs, sample.expected);
+
+                Debug::print_before_prediction(&self.weights, self.bias);
+
+                let z = self.compute(&sample.inputs);
                 let prediction = self.predict(&sample.inputs);
                 let error = self.calculate_error(sample.expected, prediction);
+                if error != 0.0 {
+                    errors += 1;
+                }
+
+                Debug::print_prediction(z, prediction, error);
+
+                let old_weights = self.weights.clone();
+                let old_bias = self.bias;
+
                 self.update_weights(&sample.inputs, error, learning_rate);
+
+                Debug::print_weight_update(&old_weights, &self.weights, old_bias, self.bias);
             }
+
+            Debug::print_epoch_summary(errors);
         }
     }
 }

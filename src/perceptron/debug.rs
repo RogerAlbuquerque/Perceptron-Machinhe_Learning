@@ -19,7 +19,7 @@ impl Debug {
     }
 
     pub fn print_prediction(z: f64, prediction: f64, error: f64) {
-        println!("z         : {:.4}", z);
+        println!("z         : {:.1}", z);
         println!("Previsto  : {}", prediction);
         println!("Erro      : {}", error);
     }
@@ -34,10 +34,10 @@ impl Debug {
         println!("Atualização");
 
         for i in 0..old_weights.len() {
-            println!("w{}: {:.4} -> {:.4}", i, old_weights[i], new_weights[i]);
+            println!("w{}: {:.1} -> {:.1}", i, old_weights[i], new_weights[i]);
         }
 
-        println!("bias: {:.4} -> {:.4}", old_bias, new_bias);
+        println!("bias: {:.1} -> {:.1}", old_bias, new_bias);
 
         println!("----------------------------------------");
     }

@@ -5,34 +5,40 @@ use dataset::Dataset;
 use dataset::sample::Sample;
 use perceptron::Perceptron;
 
-
 fn main() {
-    let sample = Sample::new(vec![1.0, 0.0], 0.0);
+    let dataset = Dataset::and();
 
     let mut perceptron = Perceptron::new(2);
 
-    perceptron.weights = vec![0.2, 0.4];
-    perceptron.bias = 0.1;
+    perceptron.train(&dataset, 0.1, 10);
 
-    let prediction = perceptron.predict(&sample.inputs);
+    // #5 test---------------------------
+    // let sample = Sample::new(vec![1.0, 0.0], 0.0);
 
-    let error = perceptron.calculate_error(sample.expected, prediction);
+    // let mut perceptron = Perceptron::new(2);
 
-    println!("Antes do treinamento");
-    println!("Pesos: {:?}", perceptron.weights);
-    println!("Bias: {}", perceptron.bias);
-    println!("Previsão: {}", prediction);
-    println!("Erro: {}", error);
+    // perceptron.weights = vec![0.2, 0.4];
+    // perceptron.bias = 0.1;
 
-    perceptron.update_weights(&sample.inputs, error, 0.1);
+    // let prediction = perceptron.predict(&sample.inputs);
 
-    println!();
+    // let error = perceptron.calculate_error(sample.expected, prediction);
 
-    println!("Depois do treinamento");
-    println!("Pesos: {:?}", perceptron.weights);
-    println!("Bias: {}", perceptron.bias);
+    // println!("Antes do treinamento");
+    // println!("Pesos: {:?}", perceptron.weights);
+    // println!("Bias: {}", perceptron.bias);
+    // println!("Previsão: {}", prediction);
+    // println!("Erro: {}", error);
 
-    // #00 Test - 
+    // perceptron.update_weights(&sample.inputs, error, 0.1);
+
+    // println!();
+
+    // println!("Depois do treinamento");
+    // println!("Pesos: {:?}", perceptron.weights);
+    // println!("Bias: {}", perceptron.bias);
+
+    // #00 Test - ---------------------------------------------
     // let dataset = Dataset::and();
     // let input_size = dataset.samples[0].inputs.len();
 
@@ -40,7 +46,7 @@ fn main() {
     // perceptron.weights = vec![0.2, 0.4];
     // perceptron.bias = 0.1;
 
-    // #4 Test - prediction calc
+    // #4 Test - prediction calc--------------------------------------
     // for sample in &dataset.samples {
     //     let z = perceptron.compute(&sample.inputs);
     //     let prediction = perceptron.predict(&sample.inputs);
@@ -51,19 +57,19 @@ fn main() {
     //     );
     // }
 
-    // #3 Test - Z Calc
+    // #3 Test - Z Calc----------------------------------------------
     // for sample in &dataset.samples {
     //     let z = perceptron.compute(&sample.inputs);
 
     //     println!("Entradas: {:?} -> z = {}", sample.inputs, z);
     // }
-    // #2 Test - Perceptron use with static weights and bias
+    // #2 Test - Perceptron use with static weights and bias----------------------------------
     // println!("Quantidade de exemplo:{}", dataset.samples.len());
     // println!("Número de entradas: {}", input_size);
     // println!("Pesos: {:?}", perceptron.weights);
     // println!("Bias: {}", perceptron.bias);
 
-    // 1# Test - dataset samples test if it's ok
+    // 1# Test - dataset samples test if it's ok-----------------------------
     // for sample in &dataset.samples{
     //     println!("entradas: {:?} -> Esperado: {}",
     //         sample.inputs,
