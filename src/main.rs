@@ -32,7 +32,7 @@ fn main() {
     println!("Pesos: {:?}", perceptron.weights);
     println!("Bias: {}", perceptron.bias);
 
-    
+    // #00 Test - 
     // let dataset = Dataset::and();
     // let input_size = dataset.samples[0].inputs.len();
 

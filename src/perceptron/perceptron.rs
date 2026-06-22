@@ -1,3 +1,5 @@
+use crate::dataset::Dataset;
+use super::debug;
 pub struct Perceptron {
     pub weights: Vec<f64>,
     pub bias: f64,
@@ -39,5 +41,15 @@ impl Perceptron {
             self.weights[i] += learning_rate * error * inputs[i];
         }
         self.bias += learning_rate * error;
+    }
+
+    pub fn train(&mut self, dataset: &Dataset, learning_rate: f64, epochs: usize) {
+        for _ in 0..epochs {
+            for sample in &dataset.samples {
+                let prediction = self.predict(&sample.inputs);
+                let error = self.calculate_error(sample.expected, prediction);
+                self.update_weights(&sample.inputs, error, learning_rate);
+            }
+        }
     }
 }
