@@ -1,16 +1,22 @@
 #![allow(warnings)]
+mod UI;
 mod dataset;
 mod perceptron;
+use UI::app::app::App;
 use dataset::Dataset;
 use dataset::sample::Sample;
 use perceptron::Perceptron;
 
-fn main() {
+fn main() -> iced::Result {
     let dataset = Dataset::and();
 
     let mut perceptron = Perceptron::new(2);
 
     perceptron.train(&dataset, 0.1, 10);
+    
+    iced::application("Plano Cartesiano com Iced", App::update, App::view)
+        .subscription(App::subscription)
+        .run()
 
     // #5 test---------------------------
     // let sample = Sample::new(vec![1.0, 0.0], 0.0);

@@ -84,4 +84,12 @@ impl Perceptron {
             Debug::print_epoch_summary(errors);
         }
     }
+
+    pub fn calculate_y(&self, x: f64) -> Option<f64> {
+        if self.weights[1] == 0.0 {
+            return None;
+        }
+
+        Some((-self.weights[0] * x - self.bias) / self.weights[1])
+    }
 }
