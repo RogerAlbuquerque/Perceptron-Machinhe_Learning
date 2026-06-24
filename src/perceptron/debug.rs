@@ -19,7 +19,7 @@ impl Debug {
     }
 
     pub fn print_prediction(z: f64, prediction: f64, error: f64) {
-        println!("z         : {:.1}", z);
+        println!("z         : {:?}", z);
         println!("Previsto  : {}", prediction);
         println!("Erro      : {}", error);
     }

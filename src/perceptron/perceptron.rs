@@ -1,5 +1,8 @@
 use super::debug::Debug;
 use crate::dataset::Dataset;
+use rand::Rng;
+use std::thread;
+use std::time::Duration;
 pub struct Perceptron {
     pub weights: Vec<f64>,
     pub bias: f64,
@@ -11,6 +14,18 @@ impl Perceptron {
             weights: vec![0.0; input_size],
             bias: 0.0,
         }
+    }
+
+    pub fn new_random(input_count: usize) -> Self {
+        let mut rng = rand::rng();
+
+        let weights = (0..input_count)
+            .map(|_| rng.random_range(-1.0..=1.0))
+            .collect();
+
+        // let bias = rng.random_range(-1.0..=1.0);
+
+        Self { weights, bias: 0.0 }
     }
 
     pub fn compute(&self, inputs: &Vec<f64>) -> f64 {
@@ -82,12 +97,22 @@ impl Perceptron {
             }
 
             Debug::print_epoch_summary(errors);
+            //   thread::sleep(Duration::from_secs(2));
+        }
+    }
+
+    pub fn train_epoch(&mut self, dataset: &Dataset, learning_rate: f64) {
+        for sample in &dataset.samples {
+            let prediction = self.predict(&sample.inputs);
+            let error = self.calculate_error(sample.expected, prediction);
+
+            self.update_weights(&sample.inputs, error, learning_rate);
         }
     }
 
     pub fn calculate_y(&self, x: f64) -> Option<f64> {
         if self.weights[1] == 0.0 {
-            return None;
+            return Some(0.1);
         }
 
         Some((-self.weights[0] * x - self.bias) / self.weights[1])

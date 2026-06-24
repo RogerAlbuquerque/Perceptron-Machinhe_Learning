@@ -1,10 +1,11 @@
+use super::super::super::Dataset;
+use super::super::super::Perceptron;
+use super::super::super::Sample;
 use iced::event::{self, Event};
-use iced::{Color, Element, Length, Point, Rectangle, Subscription, Theme, mouse};
 use iced::widget::canvas::{self, Canvas, Frame, Geometry, Path, Stroke, Text};
 use iced::widget::container;
-use super::super::super::Perceptron;
-use super::super::super::Dataset;
-use super::super::super::Sample;
+use iced::{Color, Element, Length, Point, Rectangle, Subscription, Theme, mouse};
+
 pub struct GraficoCartesiano<'a> {
     pub perceptron: &'a Perceptron,
     pub dataset: &'a Dataset,
@@ -33,6 +34,7 @@ impl<'a, Message> canvas::Program<Message> for GraficoCartesiano<'a> {
             p.move_to(Point::new(centro_x, 0.0));
             p.line_to(Point::new(centro_x, bounds.height));
         });
+
         frame.stroke(
             &eixos,
             Stroke::default()
@@ -49,7 +51,7 @@ impl<'a, Message> canvas::Program<Message> for GraficoCartesiano<'a> {
                         centro_x + (sample.x() as f32 * 250.0),
                         centro_y - (sample.y() as f32 * 250.0),
                     ),
-                    5.0,
+                    1.0,
                 );
             }
         });
@@ -77,40 +79,34 @@ impl<'a, Message> canvas::Program<Message> for GraficoCartesiano<'a> {
 
         // --- RETA DE DECISÃO DO PERCEPTRON ---
         // Evita a divisão por zero caso o peso w2 seja nulo (reta perfeitamente vertical)
-        // let converter_ponto = |x_mat: f32| -> Point {
-        //     let y_mat = if self.perceptron.weights[1] != 0.0 {
-
-        //     (-self.perceptron.weights[0] * x_mat - self.perceptron.bias) / self.perceptron.weights[1]
-
-        //     } else {
-        //         0.0
-        //     };
-        //     Point::new(centro_x + x_mat * 250.0, centro_y - y_mat * 250.0)
-        // };
-
-        // let ponto_inicio = converter_ponto(-200.0);
-        // let ponto_fim = converter_ponto(200.0);
-
-        let x1 = -0.1;
-        let x2 = 0.1;
-        if let (Some(y1), Some(y2)) = (
-            self.perceptron.calculate_y(x1),
-            self.perceptron.calculate_y(x2),
-        ) {
-            let ponto_inicio = Point::new(centro_x + -10.0 * 250.0, centro_y as f32 - y1 as f32 * 250.0);
-            let ponto_fim = Point::new(centro_x + 10.0 * 250.0, centro_y as f32 - y2 as f32 * 250.0);
-            let reta = Path::new(|p| {
-                p.move_to(ponto_inicio);
-                p.line_to(ponto_fim);
-            });
-
-            frame.stroke(
-                &reta,
-                Stroke::default()
-                    .with_color(Color::from_rgb8(0, 100, 250))
-                    .with_width(3.0),
-            );
+        let converter_ponto = |x_mat: f32| -> Point {
+            let y_mat = if self.perceptron.weights[1].abs() > 1e-8 {
+                (-self.perceptron.weights[0] as f64 * x_mat as f64 - self.perceptron.bias)
+                    / self.perceptron.weights[1]
+            } else {
+                0.0
+            };
+            Point::new(
+                centro_x + x_mat as f32 * 250.0,
+                centro_y - y_mat as f32 * 250.0,
+            )
         };
+
+        let ponto_inicio = converter_ponto(-1.0);
+        let ponto_fim = converter_ponto(2.0);
+
+        let reta = Path::new(|p| {
+            p.move_to(ponto_inicio);
+            p.line_to(ponto_fim);
+        });
+
+
+        frame.stroke(
+            &reta,
+            Stroke::default()
+                .with_color(Color::from_rgb8(0, 100, 250))
+                .with_width(3.0),
+        );
 
         // Desenha a fronteira de decisão em Azul
 

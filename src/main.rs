@@ -8,11 +8,11 @@ use dataset::sample::Sample;
 use perceptron::Perceptron;
 
 fn main() -> iced::Result {
-    let dataset = Dataset::and();
+    // let dataset = Dataset::and();
 
-    let mut perceptron = Perceptron::new(2);
+    // let mut perceptron = Perceptron::new(2);
 
-    perceptron.train(&dataset, 0.1, 10);
+    // perceptron.train(&dataset, 0.1, 10);
     
     iced::application("Plano Cartesiano com Iced", App::update, App::view)
         .subscription(App::subscription)
