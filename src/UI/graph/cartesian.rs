@@ -51,7 +51,7 @@ impl<'a, Message> canvas::Program<Message> for GraficoCartesiano<'a> {
                         centro_x + (sample.x() as f32 * 250.0),
                         centro_y - (sample.y() as f32 * 250.0),
                     ),
-                    1.0,
+                    5.0,
                 );
             }
         });
