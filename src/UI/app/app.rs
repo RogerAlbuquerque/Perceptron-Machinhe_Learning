@@ -30,7 +30,7 @@ impl Default for App {
 
 impl App {
     pub fn subscription(&self) -> Subscription<Message> {
-        time::every(Duration::from_millis(600)).map(|_| Message::NextEpoch)
+        time::every(Duration::from_millis(200)).map(|_| Message::NextEpoch)
     }
 
     pub fn update(&mut self, message: Message) {

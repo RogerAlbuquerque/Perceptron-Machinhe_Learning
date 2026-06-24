@@ -20,7 +20,7 @@ impl Perceptron {
         let mut rng = rand::rng();
 
         let weights = (0..input_count)
-            .map(|_| rng.random_range(-1.0..=1.0))
+            .map(|_| rng.random_range(-10.0..=10.0))
             .collect();
 
         // let bias = rng.random_range(-1.0..=1.0);
