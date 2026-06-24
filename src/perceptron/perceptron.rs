@@ -28,6 +28,17 @@ impl Perceptron {
         Self { weights, bias: 0.0 }
     }
 
+    pub fn reset(&mut self, input_count: usize) {
+        let mut rng = rand::rng();
+
+        let weights = (0..input_count)
+            .map(|_| rng.random_range(-10.0..=10.0))
+            .collect();
+
+        self.weights = weights;
+        self.bias = 0.0;
+    }
+
     pub fn compute(&self, inputs: &Vec<f64>) -> f64 {
         let mut z = 0.0;
 

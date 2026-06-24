@@ -14,7 +14,7 @@ fn main() -> iced::Result {
 
     // perceptron.train(&dataset, 0.1, 10);
     
-    iced::application("Plano Cartesiano com Iced", App::update, App::view)
+    iced::application("Machine Learning", App::update, App::view)
         .subscription(App::subscription)
         .run()
 

@@ -30,23 +30,48 @@ impl Default for App {
 
 impl App {
     pub fn subscription(&self) -> Subscription<Message> {
-        time::every(Duration::from_millis(200)).map(|_| Message::NextEpoch)
+        Subscription::batch(vec![
+            // Primeira inscrição: O timer a cada 200ms
+            time::every(Duration::from_millis(60)).map(|_| Message::NextEpoch),
+            // Segunda inscrição: Os eventos do sistema
+            event::listen().map(Message::EventoDoSistema),
+        ])
     }
 
     pub fn update(&mut self, message: Message) {
-        // &self.perceptron.train(&self.dataset, 0.1, 10);
+        //    Message::EventoDoSistema(Event::Keyboard(KeyEvent::KeyPressed { key, .. })) => {
+        //         match key.as_ref() {
+        //             Key::Character(text) if text == "r" => {
+        //                 self.perceptron.reset();
+        //             }
 
+        //             _ => {}
+        //         }
+        //     }
         match message {
             Message::NextEpoch => {
                 self.perceptron.train_epoch(&self.dataset, 0.1);
             }
 
-            Message::EventoDoSistema(event) => {
-                // teclado
+            Message::EventoDoSistema(Event::Keyboard(KeyEvent::KeyPressed { key, .. })) => {
+                  match key.as_ref() {
+                    Key::Character(text) if text == "r" => {
+                        self.perceptron.reset(2);
+                    }
+                    _ => {}
+                }
             }
+            _ => {}
         }
     }
 
+    //  match key.as_ref() {
+    //                 Key::Character(text) if text == "r" => {
+    //                     self.perceptron.reset(2);
+    //                 }
+    //                 _ => {}
+    //             }
+    
     pub fn view(&self) -> Element<Message> {
         let grafico = Canvas::new(GraficoCartesiano {
             perceptron: &self.perceptron,
