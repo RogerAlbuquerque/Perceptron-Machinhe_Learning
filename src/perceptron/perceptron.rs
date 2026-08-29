@@ -69,15 +69,6 @@ impl Perceptron {
         self.bias += learning_rate * error;
     }
 
-    // pub fn train(&mut self, dataset: &Dataset, learning_rate: f64, epochs: usize) {
-    //     for _ in 0..epochs {
-    //         for sample in &dataset.samples {
-    //             let prediction = self.predict(&sample.inputs);
-    //             let error = self.calculate_error(sample.expected, prediction);
-    //             self.update_weights(&sample.inputs, error, learning_rate);
-    //         }
-    //     }
-    // }
 
     pub fn train(&mut self, dataset: &Dataset, learning_rate: f64, epochs: usize) {
         for epoch in 0..epochs {
@@ -118,6 +109,7 @@ impl Perceptron {
             let error = self.calculate_error(sample.expected, prediction);
 
             self.update_weights(&sample.inputs, error, learning_rate);
+            // println!("Entradas : {:?}", self.weights);
         }
     }
 

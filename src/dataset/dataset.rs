@@ -20,4 +20,13 @@ impl Dataset {
             Sample::new(vec![1.0, 1.0], 1.0),
         ])
     }
+
+        pub fn xor() -> Self {
+        Self::new(vec![
+            Sample::new(vec![0.0, 0.0], 0.0),
+            Sample::new(vec![0.0, 1.0], 1.0),
+            Sample::new(vec![1.0, 0.0], 1.0),
+            Sample::new(vec![1.0, 1.0], 0.0),
+        ])
+    }
 }

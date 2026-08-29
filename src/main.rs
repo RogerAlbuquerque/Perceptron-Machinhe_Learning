@@ -2,6 +2,7 @@
 mod UI;
 mod dataset;
 mod perceptron;
+mod network;
 use UI::app::app::App;
 use dataset::Dataset;
 use dataset::sample::Sample;
